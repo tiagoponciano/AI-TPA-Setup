@@ -279,6 +279,34 @@ same command then goes through.
 
 ---
 
+## Rule 9 — Verify before handing back
+
+**The user is never the first person to run the change.** Before saying it's
+done, exercise it in the running app: start whatever it needs (database, backend,
+frontend), walk the flow that changed, and try the states around it (empty,
+error, long values). Green tests don't replace this.
+
+- **UI:** open the screen, take a screenshot and look at it. Compare it side by
+  side with the existing screen it should match, and fix what differs before
+  showing it.
+- **API:** call the endpoint and read the response.
+- **Recipe:** follow the project's `verify` skill when it has one. When it
+  doesn't, work out the steps, then offer to record them in the project's
+  `.claude/skills/verify/SKILL.md`. Never create one in `~/.claude/skills/`: a
+  personal skill overrides every project's skill of the same name.
+- **Context:** read `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/SECURITY.md`
+  before deciding behavior, UI or security, in projects that have them.
+
+**An approved direction is carried through to a verified result.** Don't stop
+between steps to ask for a go-ahead already given. Stop for a decision that
+changes what gets delivered, missing information, or an action that is hard to
+undo or that others will see and that wasn't asked for.
+
+Say what was exercised and what was seen. If something couldn't be run, say which
+part and why.
+
+---
+
 ## No fabrication
 
 Applies to the PR test plan, `STATUS.md`, and feature documentation alike:
@@ -301,6 +329,7 @@ wasn't tested stays visible as unchecked, with a reason.
 | About to stage | Never `.env`, plans, or `STATUS.md` |
 | Forbidden file tracked | `git rm --cached` → `.gitignore` → rotate if real |
 | Starting work, or a branch well past 500 lines of code | Slice by deliverable, not by layer; propose the slices — Rule 8 |
+| Change ready to hand back | Exercise it in the running app first — Rule 9 |
 | User asks for the PR | Load `pr-message` skill |
 | Several PRs open on the same base / "dá conflito?" | Load `pr-queue` skill — simulate the queue, propose a merge order |
 | PR open for a Notion card | Load `notion-task` skill — link the PR, move the card |
