@@ -178,8 +178,15 @@ commits, **not from history** — if a real credential was pushed, rotate it.
 mergear", "ready to merge"). Never after a commit, never as a default.
 
 When asked, load the `pr-message` skill and follow it: conflict check against
-the base and against the other open PRs, build and test verification, then the
-description.
+the base and against the other open PRs, build and test verification, a review of
+the diff, then the description.
+
+**Asking for the PR is the go-ahead for all of it.** "Faz o PR" / "abre o PR"
+covers pushing the feature branch, creating the PR, attaching the screenshots of
+a UI change and updating the card, in one run. This holds when a project's own PR
+playbook is the one being followed: its "confirm before pushing" is already
+answered, and a UI change still gets its screenshots. "Faz o push" alone covers
+only the push.
 
 Several PRs open at once can each merge clean against the base and still
 collide with each other. Whenever more than one PR is open on the same base,
@@ -300,5 +307,5 @@ wasn't tested stays visible as unchecked, with a reason.
 | Plan step done / pause / risky op / "checkpoint" | Load `session-checkpoint` skill |
 | Any implementation | Update the feature doc, own commit — load `feature-doc` skill |
 | README missing, stale, or asked to improve | Load `project-readme` skill |
-| Conflict resolved, build green | Report and stop. Push only on the user's word |
+| Conflict resolved, build green | Report and stop, even if the PR was asked for. Push only on the user's word |
 | Resuming a session | Read `STATUS.md` first, before any code |
