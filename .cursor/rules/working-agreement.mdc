@@ -1,5 +1,5 @@
 ---
-description: Working agreement — Karpathy behavioral guidelines and Rules 0-9 for git, commits, PRs, checkpoints, docs, tests, PR size and verification
+description: Working agreement — Karpathy behavioral guidelines and Rules 0-10 for git, commits, PRs, checkpoints, docs, tests, PR size, verification and where work runs
 alwaysApply: true
 ---
 
@@ -310,6 +310,31 @@ part and why.
 
 ---
 
+## Rule 10 — Local or cloud
+
+Only for Claude Code on the user's computer. A cloud session keeps running with
+the computer closed, but it can't reach anything that lives on it.
+
+**Ask once, before coding, only when cloud is a real option.** All of these hold:
+
+- the task is long enough to be worth leaving alone, not a quick fix
+- everything it needs is on GitHub: no `.env`, local database, VM or signed-in
+  Chrome
+- tests, typecheck or a build can tell whether the result is right
+- it can run to the end without decisions from the user
+
+Any of them fails → work locally and don't mention it. Same when the user already
+said where to run it.
+
+The question recommends one option and gives the reason in a line. On "cloud",
+push the branch the work starts from if it has local commits, never the base, and
+run `claude --cloud "<brief>"` from the project. The cloud session sees none of
+this conversation, so the brief stands on its own: goal, base branch, branch name,
+how to check the result, what not to touch. Share the link and stop working on
+that task locally.
+
+---
+
 ## No fabrication
 
 Applies to the PR test plan, `STATUS.md`, and feature documentation alike:
@@ -328,6 +353,7 @@ wasn't tested stays visible as unchecked, with a reason.
 | Starting work from a Notion card | Follow Notion task conventions (appendix) — find the card, read the minutes, checklist |
 | Starting a feature | `git checkout <base>` → `git pull` → `git checkout -b @tpa/<type>/<desc>` |
 | Asked to prepare a repo for agents (`verify`, design, product, security docs) | Follow project context conventions (appendix) |
+| Long task that needs nothing from this computer | Ask once: local or cloud — Rule 10 |
 | Ready to commit | Stage explicit paths for one logical change → `type(scope): summary` |
 | Fixing a bug | Failing test first → fix → same PR |
 | About to stage | Never `.env`, plans, or `STATUS.md` |
