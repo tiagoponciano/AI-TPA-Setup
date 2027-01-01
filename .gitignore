@@ -15,3 +15,7 @@ build/
 coverage/
 .idea/
 .vscode/
+# Written into the symlinked folders by other tools, never part of this repo
+skills/synced/
+skills/.trash/
+hooks/herdr-agent-state.sh
