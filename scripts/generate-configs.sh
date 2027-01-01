@@ -177,7 +177,7 @@ mkdir -p .cursor/rules
 
 cat > .cursor/rules/working-agreement.mdc <<EOF
 ---
-description: Working agreement — Karpathy behavioral guidelines and Rules 0-9 for git, commits, PRs, checkpoints, docs, tests, PR size and verification
+description: Working agreement — Karpathy behavioral guidelines and Rules 0-10 for git, commits, PRs, checkpoints, docs, tests, PR size, verification and where work runs
 alwaysApply: true
 ---
 
