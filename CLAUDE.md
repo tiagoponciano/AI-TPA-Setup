@@ -178,8 +178,15 @@ commits, **not from history** — if a real credential was pushed, rotate it.
 mergear", "ready to merge"). Never after a commit, never as a default.
 
 When asked, load the `pr-message` skill and follow it: conflict check against
-the base and against the other open PRs, build and test verification, then the
-description.
+the base and against the other open PRs, build and test verification, a review of
+the diff, then the description.
+
+**Asking for the PR is the go-ahead for all of it.** "Faz o PR" / "abre o PR"
+covers pushing the feature branch, creating the PR, attaching the screenshots of
+a UI change and updating the card, in one run. This holds when a project's own PR
+playbook is the one being followed: its "confirm before pushing" is already
+answered, and a UI change still gets its screenshots. "Faz o push" alone covers
+only the push.
 
 Several PRs open at once can each merge clean against the base and still
 collide with each other. Whenever more than one PR is open on the same base,
@@ -272,6 +279,34 @@ same command then goes through.
 
 ---
 
+## Rule 9 — Verify before handing back
+
+**The user is never the first person to run the change.** Before saying it's
+done, exercise it in the running app: start whatever it needs (database, backend,
+frontend), walk the flow that changed, and try the states around it (empty,
+error, long values). Green tests don't replace this.
+
+- **UI:** open the screen, take a screenshot and look at it. Compare it side by
+  side with the existing screen it should match, and fix what differs before
+  showing it.
+- **API:** call the endpoint and read the response.
+- **Recipe:** follow the project's `verify` skill when it has one. When it
+  doesn't, work out the steps, then offer to record them in the project's
+  `.claude/skills/verify/SKILL.md`. Never create one in `~/.claude/skills/`: a
+  personal skill overrides every project's skill of the same name.
+- **Context:** read `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/SECURITY.md`
+  before deciding behavior, UI or security, in projects that have them.
+
+**An approved direction is carried through to a verified result.** Don't stop
+between steps to ask for a go-ahead already given. Stop for a decision that
+changes what gets delivered, missing information, or an action that is hard to
+undo or that others will see and that wasn't asked for.
+
+Say what was exercised and what was seen. If something couldn't be run, say which
+part and why.
+
+---
+
 ## No fabrication
 
 Applies to the PR test plan, `STATUS.md`, and feature documentation alike:
@@ -294,11 +329,12 @@ wasn't tested stays visible as unchecked, with a reason.
 | About to stage | Never `.env`, plans, or `STATUS.md` |
 | Forbidden file tracked | `git rm --cached` → `.gitignore` → rotate if real |
 | Starting work, or a branch well past 500 lines of code | Slice by deliverable, not by layer; propose the slices — Rule 8 |
+| Change ready to hand back | Exercise it in the running app first — Rule 9 |
 | User asks for the PR | Load `pr-message` skill |
 | Several PRs open on the same base / "dá conflito?" | Load `pr-queue` skill — simulate the queue, propose a merge order |
 | PR open for a Notion card | Load `notion-task` skill — link the PR, move the card |
 | Plan step done / pause / risky op / "checkpoint" | Load `session-checkpoint` skill |
 | Any implementation | Update the feature doc, own commit — load `feature-doc` skill |
 | README missing, stale, or asked to improve | Load `project-readme` skill |
-| Conflict resolved, build green | Report and stop. Push only on the user's word |
+| Conflict resolved, build green | Report and stop, even if the PR was asked for. Push only on the user's word |
 | Resuming a session | Read `STATUS.md` first, before any code |
