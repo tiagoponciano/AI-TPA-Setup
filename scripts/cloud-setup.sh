@@ -21,6 +21,7 @@ mkdir -p "$HOME/.claude"
 
 ## This is a cloud session
 
+- **Rule 10 is already answered.** Don't ask where to run the task.
 - **Skills and rules:** when a rule says to load a skill that isn't available,
   read \`$SETUP/skills/<name>/SKILL.md\` and follow it. Conventions for tests and
   data work are in \`$SETUP/rules/\`.
