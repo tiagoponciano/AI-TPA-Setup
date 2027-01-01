@@ -113,6 +113,9 @@ this repo (or a generated copy) is open. Also turn product injection off:
 - `~/.cursor/cli-config.json`: `attributeCommitsToAgent` / `attributePRsToAgent`
   → `false`
 
+**8. Cloud sessions (optional).** They don't read `~/.claude/`. See
+[Cloud sessions](docs/cloud-sessions.md) to load the agreement there.
+
 That's the whole install. Steps 1-2 happen once; to edit the rules afterward,
 edit the files in `~/dev/AI-TPA-Setup` (the real location) — the symlinks pick
 it up automatically, everywhere, immediately.
@@ -150,6 +153,7 @@ AI-TPA-Setup/
 │   └── codex-hooks.json          → ~/.codex/hooks.json        (Codex PreToolUse wrapper)
 ├── settings.json                 → merge (never symlink) into ~/.claude/settings.json
 ├── scripts/
+│   ├── cloud-setup.sh            → loads the agreement into Claude Code cloud sessions
 │   └── generate-configs.sh       → generates the two entries below, for Cursor and Codex
 ├── AGENTS.md                     → ~/.codex/AGENTS.md         (Codex global + this repo)
 └── .cursor/rules/                → ~/.cursor/rules/           (Cursor global via symlink)
