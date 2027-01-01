@@ -289,6 +289,7 @@ wasn't tested stays visible as unchecked, with a reason.
 | Writing anything into the repo | English. Product language only for user-facing copy |
 | Starting work from a Notion card | Load `notion-task` skill — find the card, read the minutes, checklist |
 | Starting a feature | `git checkout <base>` → `git pull` → `git checkout -b @tpa/<type>/<desc>` |
+| Asked to prepare a repo for agents (`verify`, design, product, security docs) | Load `project-context` skill |
 | Ready to commit | Stage explicit paths for one logical change → `type(scope): summary` |
 | Fixing a bug | Failing test first → fix → same PR |
 | About to stage | Never `.env`, plans, or `STATUS.md` |
