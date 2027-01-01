@@ -132,6 +132,7 @@ AI-TPA-Setup/
 │   ├── session-checkpoint/SKILL.md
 │   ├── feature-doc/SKILL.md
 │   ├── project-readme/SKILL.md
+│   ├── project-context/SKILL.md  (prepares a repo for agents: verify recipe, design, product, security docs)
 │   └── notion-task/
 │       ├── SKILL.md              (picks up a Notion card, closes it with the PR)
 │       ├── notion-projects.example.md
@@ -163,6 +164,10 @@ Use `github-issue` to turn screenshots and descriptions into issue drafts or
 published GitHub issues, including current/proposed comparisons and related
 issues. See [GitHub issue creation](skills/github-issue/docs/github-issue.md)
 for behavior and tool requirements.
+
+Use `project-context` inside a project ("prepara esse repo") to record how to run
+and check it, and to write its design, product and security principles. It only
+runs when asked, for all four files or just one.
 
 | Command | Checks |
 |---|---|
