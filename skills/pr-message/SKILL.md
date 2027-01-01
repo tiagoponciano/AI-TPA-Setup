@@ -1,6 +1,6 @@
 ---
 name: pr-message
-description: Run the pre-merge checks and write the pull request description for the current branch. Use when the user explicitly asks for the PR ("gera o PR", "bora mergear", "ready to merge", "generate the PR message"). Never invoke this automatically after a commit.
+description: Run the pre-merge checks, review the diff, write the pull request description for the current branch and open the PR with its screenshots attached. Use when the user explicitly asks for the PR ("gera o PR", "faz o PR", "pode abrir o PR", "bora mergear", "ready to merge", "generate the PR message"). Never invoke this automatically after a commit.
 ---
 
 # PR message
@@ -105,6 +105,25 @@ Every check becomes a test plan line reflecting what was actually observed —
 including the queue: `- [x] Open PR queue on dev (#104, #105) → no conflict in
 sequence`.
 
+## Check 3 — Review the diff
+
+Run `/code-review` on the branch before anyone else reads it. Pick the effort by
+what the diff touches:
+
+| Diff touches | Effort |
+|---|---|
+| Auth, permissions, migrations, money, data deletion, a public contract | `medium` |
+| Any other code | `low` |
+| Docs, copy or config only | skip, and say so |
+
+Without that command (Codex, Cursor), read `git diff origin/<base>...HEAD` once,
+looking only for bugs the branch introduces.
+
+- A confirmed bug introduced by the branch is fixed in its own commit, with its
+  test (Rule 7), and check 2 runs again.
+- Anything else worth knowing goes in the PR's `## Notes`, not in the diff.
+- One round. Don't re-review the fixes in a loop.
+
 ## Notion card
 
 When the work came from a Notion card (picked up with the `notion-task` skill),
@@ -113,8 +132,19 @@ line per item, checked only if it was exercised. Once the PR exists on GitHub,
 hand off to `notion-task` Phase 2 to link the PR on the card and close it. No
 card → skip this section.
 
-**Pushing is gated.** After resolving and building green, report the state and
-stop. `git push` happens only when the user says so.
+## Opening the PR
+
+What the user asked for decides how far this goes (Rule 4):
+
+- **The PR** ("faz o PR", "abre o PR") → push the branch, `gh pr create`, attach
+  the screenshots and update the card, in the same run. Report the link once all
+  of it is done.
+- **Only the text** ("me dá a descrição", "generate the PR message") → write the
+  description and stop. Nothing is pushed.
+
+Stop and report before pushing when a conflict had to be resolved, a check
+failed, or the branch bundles separate deliverables. Those need the user's eyes
+first.
 
 ## The description
 
@@ -211,8 +241,10 @@ them yourself. Don't ask for them and don't leave the section empty.
    `git worktree` of the base.
 3. **Insert them in the PR.** `gh` can't upload images, so attach them through
    the PR page in the browser (paste or drag into the description editor) and
-   let GitHub host them. This needs the PR to exist: write the description with
-   the section first, then add the images once the user has opened the PR.
+   let GitHub host them. This needs the PR to exist, so open it with the
+   section's labels in place and attach the images right after, in the same run.
+   Then re-read the PR body and confirm every image is there: a PR reported as
+   done without its screenshots isn't done.
 4. **Never commit the images** to the repo (Rule 3) and never use a gist or a
    third-party host.
 5. **Label each image** with the state it shows, as the template says.
